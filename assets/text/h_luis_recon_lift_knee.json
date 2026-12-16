@@ -1,0 +1,58 @@
+{
+ "name": "h_luis_recon_lift_knee",
+ "n_verts": 35822,
+ "n_faces": 30000,
+ "k": 0,
+ "K": 1,
+ "layout": {
+  "faces": {
+   "offset": 0,
+   "dtype": "uint16",
+   "shape": [
+    30000,
+    3
+   ]
+  },
+  "uv": {
+   "offset": 180000,
+   "dtype": "float32",
+   "shape": [
+    35822,
+    2
+   ]
+  },
+  "weld": {
+   "offset": 466576,
+   "dtype": "uint16",
+   "shape": [
+    35822
+   ]
+  },
+  "mean": {
+   "offset": 538224,
+   "dtype": "float32",
+   "shape": [
+    107466
+   ]
+  },
+  "basis": {
+   "offset": 968088,
+   "dtype": "int16",
+   "shape": [
+    0,
+    107466
+   ]
+  },
+  "coeffs": {
+   "offset": 968088,
+   "dtype": "float32",
+   "shape": [
+    0
+   ]
+  }
+ },
+ "basis_scale": [],
+ "texture": "h_luis_recon_lift_knee_tex.jpg",
+ "sliders": [],
+ "slider": "lift_knee"
+}

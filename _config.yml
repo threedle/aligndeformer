@@ -1,0 +1,7 @@
+title: "AlignDeformer: Learning Aligned Deformation Spaces for 3D Shapes"
+
+anonymous: false
+
+exclude:
+  - README.md
+  - LICENSE

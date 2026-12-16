@@ -1,0 +1,58 @@
+{
+ "name": "h_luis_recon_arm_forward",
+ "n_verts": 36345,
+ "n_faces": 30000,
+ "k": 0,
+ "K": 1,
+ "layout": {
+  "faces": {
+   "offset": 0,
+   "dtype": "uint16",
+   "shape": [
+    30000,
+    3
+   ]
+  },
+  "uv": {
+   "offset": 180000,
+   "dtype": "float32",
+   "shape": [
+    36345,
+    2
+   ]
+  },
+  "weld": {
+   "offset": 470760,
+   "dtype": "uint16",
+   "shape": [
+    36345
+   ]
+  },
+  "mean": {
+   "offset": 543456,
+   "dtype": "float32",
+   "shape": [
+    109035
+   ]
+  },
+  "basis": {
+   "offset": 979600,
+   "dtype": "int16",
+   "shape": [
+    0,
+    109035
+   ]
+  },
+  "coeffs": {
+   "offset": 979600,
+   "dtype": "float32",
+   "shape": [
+    0
+   ]
+  }
+ },
+ "basis_scale": [],
+ "texture": "h_luis_recon_arm_forward_tex.jpg",
+ "sliders": [],
+ "slider": "arm_forward"
+}

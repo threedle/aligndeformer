@@ -1,0 +1,577 @@
+---
+---
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>{{ site.title }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/favicon.ico">
+  <link href="style.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        macros: {
+          ie: '\\textit{i.e.}',
+          eg: '\\textit{e.g.}',
+          cf: '\\textit{cf.}'
+        }
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    @font-face {
+      font-family: 'Academicons';
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url('https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/fonts/academicons.eot') format('embedded-opentype'),
+        url('https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/fonts/academicons.ttf') format('truetype'),
+        url('https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/fonts/academicons.woff') format('woff'),
+        url('https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/fonts/academicons.svg') format('svg');
+    }
+
+    .ai {
+      font-family: 'Academicons';
+      font-weight: 400;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-font-smoothing: antialiased;
+      display: inline-block;
+      font-style: normal;
+      font-variant: normal;
+      text-rendering: auto;
+      line-height: 1;
+    }
+
+    .ai-arxiv:before {
+      content: "\e974";
+    }
+  </style>
+
+  <meta name="description" content="{{ site.title | escape }}">
+  <meta name="keywords" content="">
+
+  <meta property='og:title' content='{{ site.title | escape }}' />
+  <meta property='og:url' content='' />
+  <meta property='og:image' content='' />
+  <meta property="og:type" content="website" />
+</head>
+
+<body>
+  <section id="intro" class="intro" aria-label="intro">
+    <div class="titlebox">
+      <h1>{{ site.title | escape | replace: ": ", ":<wbr> " }}</h1>
+    </div>
+    {%- unless site.anonymous %}
+    <div class="authors" aria-label="authors">
+      <span><a target="_blank" rel="noopener" href="https://ddecatur.github.io/">Dale Decatur</a><sup>1,2</sup></span>
+      <span><a target="_blank" rel="noopener" href="https://honglin-c.github.io/">Honglin Chen</a><sup>3</sup></span>
+      <span><a target="_blank" rel="noopener" href="https://karranpandey.github.io/">Karran Pandey</a><sup>4</sup></span>
+      <span><a target="_blank" rel="noopener" href="https://afruehstueck.github.io/">Anna Frühstück</a><sup>2</sup></span>
+      <span><a target="_blank" rel="noopener" href="https://people.cs.uchicago.edu/~ranahanocka/">Rana Hanocka</a><sup>1</sup></span>
+      <span><a target="_blank" rel="noopener" href="http://www0.cs.ucl.ac.uk/staff/n.mitra/index.html">Niloy J. Mitra</a><sup>5,2</sup></span>
+      <span><a target="_blank" rel="noopener" href="https://paulguerrero.net/">Paul Guerrero</a><sup>2</sup></span>
+    </div>
+    <div class="affiliations" aria-label="affiliations"><sup>1</sup>University of Chicago, <sup>2</sup>Adobe, <sup>3</sup>Columbia University, <sup>4</sup>University of Toronto, <sup>5</sup>University College London</div>
+    {%- endunless %}
+    {%- unless site.anonymous %}
+    <nav>
+      <a target="_blank" rel="noopener" href="#"
+        aria-label="paper pdf">
+        <i class="icon fas fa-file-pdf"></i>Paper
+      </a>
+      <a target="_blank" rel="noopener" href="#"
+        aria-label="arxiv">
+        <i class="icon ai ai-arxiv"></i>ArXiv
+      </a>
+      <a target="_blank" rel="noopener" href="#"
+        aria-label="github">
+        <i class="icon fab fa-github"></i>GitHub
+      </a>
+      <a href="#bibtex" aria-label="bibtex">BibTeX</a>
+    </nav>
+    {%- endunless %}
+  </section>
+
+  <aside class="side-toc" aria-label="Page sections" data-toc>
+    <a href="#" data-section="intro">
+      <span class="side-toc-dot" aria-hidden="true"></span>
+      <span class="side-toc-label">Intro</span>
+    </a>
+    <a href="#abstract" data-section="abstract">
+      <span class="side-toc-dot" aria-hidden="true"></span>
+      <span class="side-toc-label">Abstract</span>
+    </a>
+    <a href="#method" data-section="method">
+      <span class="side-toc-dot" aria-hidden="true"></span>
+      <span class="side-toc-label">Method</span>
+    </a>
+    <a href="#applications" data-section="applications">
+      <span class="side-toc-dot" aria-hidden="true"></span>
+      <span class="side-toc-label">Applications</span>
+    </a>
+    <a href="#results" data-section="results">
+      <span class="side-toc-dot" aria-hidden="true"></span>
+      <span class="side-toc-label">Results</span>
+    </a>
+    {%- unless site.anonymous %}
+    <a href="#bibtex" data-section="bibtex">
+      <span class="side-toc-dot" aria-hidden="true"></span>
+      <span class="side-toc-label">BibTeX</span>
+    </a>
+    {%- endunless %}
+  </aside>
+
+  <section class="teaser" aria-label="teaser">
+    <video src="assets/teaser/teaser.mp4" autoplay muted loop playsinline
+      aria-label="teaser: each motion's path in the latent space, next to a tiger's motions carried to a zebra, a camel and a crowd of shapes"></video>
+    <p class="graybox">
+      AlignDeformer learns latent deformation spaces that align across shapes. Given trajectories in
+      latent space corresponding to deformations (left), our method can decode them on many diverse
+      shapes at once, producing semantically aligned deformations in each case (right).
+    </p>
+  </section>
+
+  <section id="abstract">
+    <h2><a class="heading-anchor" href="#abstract" aria-label="Permalink to Abstract">#</a>Abstract</h2>
+    <p class="graybox">
+      Current 3D generators simplify the creation of high-quality assets, but deforming
+      them remains difficult: a deformation found on one shape cannot be directly reused
+      on another. We introduce AlignDeformer, a feed-forward model that learns aligned
+      deformation spaces: per-shape spaces of plausible deformations whose coordinates are
+      shared; one deformation code produces analogous deformations on new shapes both
+      within and across categories. Our key insight is to encode the deformation, not the
+      deformed shape: codes are relative to a base shape, and a decoder, conditioned on a
+      target shape, maps them to target deformation fields. Semantic alignment emerges on
+      its own, even though every training pair shows two poses of the same shape and we
+      use no correspondences, rigs/skeletons, or semantic labels. The resultant spaces are
+      dense, codes transfer between shapes, and can be scaled or composed near the origin,
+      enabling fast motion transfer, variation exploration, text-driven sliders, and
+      drag-based editing. AlignDeformer is the only evaluated representation that is
+      aligned: its alignment within a category is preferred by humans and VLMs roughly two
+      to three times as often as baselines and cross-category roughly 10 times as often.
+      It also improves deformation space interpretability while maintaining reconstruction
+      accuracy.
+    </p>
+  </section>
+
+  <section id="method">
+    <h2><a class="heading-anchor" href="#method" aria-label="Permalink to Method">#</a>Method</h2>
+    <div class="result-block">
+      <figure class="fullwidth blcent">
+        <figcaption class="caption">Overview</figcaption>
+        <img src="assets/method/overview.svg"
+          alt="method overview: input shapes p, p' and q, the base shape space encoder, the encoder phi into the deformation space W, and the decoder psi producing the deformation field that turns q into q'">
+      </figure>
+      <p class="graybox">
+        <b>Overview.</b> Given a shape $q$, we can explore deformations $q'$ by exploring our
+        deformation space $\mathcal{W}$. A point $w \in \mathcal{W}$ corresponds to a deformation and
+        can be applied to $q$ using our decoder $\psi$, which models a deformation field that can be
+        conditioned on $q$. $w$ can either be found by exploration or by encoding an existing
+        deformation, for example from $p$ to $p'$.
+      </p>
+    </div>
+
+    <div class="result-block">
+      <figure class="fullwidth blcent">
+        <figcaption class="caption">Latent Space Alignment</figcaption>
+        <video src="assets/method/method.mp4" autoplay muted loop playsinline
+          aria-label="a walking cat and its walk transferred to a fox, an ostrich and a chair by our model, with the paths of all four motions in our aligned latent space and in a non-aligned one"></video>
+      </figure>
+      <p class="graybox">
+        <b>Latent Space Alignment.</b> AlignDeformer learns latent deformation spaces that align
+        across shapes. A walking animation on a cat (left) is transferred to a fox, an ostrich, and
+        a chair (right). We show real latent trajectories projected to 2D for each of these four
+        sequences using our method (top middle) and a non-aligned space, TripoSG (bottom middle).
+        For traditional non-aligned latent spaces (bottom), semantically similar deformation
+        sequences are encoded with different latent trajectories for different shapes. In contrast,
+        our latent space (top) gives similar trajectories for similar deformation sequences across shapes.
+      </p>
+    </div>
+
+    <div class="result-block">
+      <figure class="fullwidth blcent">
+        <figcaption class="caption">Latent Arithmetic</figcaption>
+        <div class="slider-viewer" data-view="35 14">
+          <div class="sv-mesh" data-label="Camel" data-meta="assets/viewer/camel.json"
+               data-bin="assets/viewer/camel.bin" data-tex="assets/viewer/camel_tex.jpg"></div>
+          <div class="sv-mesh" data-label="Shiba Inu" data-meta="assets/viewer/shiba.json"
+               data-bin="assets/viewer/shiba.bin" data-tex="assets/viewer/shiba_tex.jpg"></div>
+          <div class="sv-mesh" data-label="Brown Bear" data-meta="assets/viewer/bear.json"
+               data-bin="assets/viewer/bear.bin" data-tex="assets/viewer/bear_tex.jpg"></div>
+          <div class="sv-canvas">
+            <canvas aria-label="3D view of the camel; drag to rotate"></canvas>
+            <div class="sv-status">Loading the 3D viewer&hellip;</div>
+            <div class="sv-hint">drag to rotate</div>
+          </div>
+          <div class="sv-controls">
+            <div class="sv-sliders"></div>
+            <div class="sv-formula" aria-live="polite"></div>
+            <button type="button" class="sv-reset">Reset</button>
+          </div>
+        </div>
+      </figure>
+      <p class="graybox">
+        <b>Latent Arithmetic.</b> AlignDeformer encodes salient semantic deformations into largely
+        straight directions in our latent space. As a result, we can perform latent space
+        arithmetic to scale a given semantic property (such as head height), composite different
+        properties together (i.e., simultaneously raising the head and opening the stride) or even
+        subtracting a semantic component (such as lowering the head, while leaving leg stride
+        untouched).
+      </p>
+    </div>
+  </section>
+
+  <section id="applications">
+    <h2><a class="heading-anchor" href="#applications" aria-label="Permalink to Applications">#</a>Applications</h2>
+
+    <div class="result-block">
+      <figure class="fullwidth blcent">
+        <figcaption class="caption">Drag-Based Deformation</figcaption>
+        <video src="assets/results/drag.mp4" autoplay muted loop playsinline></video>
+      </figure>
+      <p class="graybox">
+        <b>Drag-Based Deformation.</b> We drag a point on the shape (orange dot) and optimize
+        the shape's latent code through our decoder so that the point follows the drag to its
+        target (green circle). Since the result stays within the learned deformation space, the
+        rest of the shape moves plausibly with it.
+      </p>
+    </div>
+
+    <div class="result-block">
+      <figure class="fullwidth blcent">
+        <figcaption class="caption">Text-Guided Deformation</figcaption>
+        <div class="text-fig tf-two">
+          <div class="slider-viewer tf-viewer" data-view="125 10" data-frame="2.85 0.56" data-sync="text-fig"
+               data-meta="assets/text/h_luis.json" data-bin="assets/text/h_luis.bin"
+               data-tex="assets/text/h_luis_tex.jpg" data-values="0 0">
+            <div class="tf-panel sv-canvas tf-3d">
+              <div class="tf-title">Source</div>
+              <canvas aria-label="3D view of the source shape, a man; drag to rotate"></canvas>
+              <div class="sv-status">Loading&hellip;</div>
+              <div class="sv-hint tf-note">drag to rotate</div>
+            </div>
+          </div>
+          <div class="tf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6"/></svg></div>
+          <div class="tf-panel tf-prompt">
+            <div class="tf-title">Text Prompts</div>
+            <p class="tf-prompt-text"><span class="sv-key" style="background:#2a78d6"></span>&ldquo;Raise one arm straight out in front at shoulder height, pointing forward.&rdquo;</p>
+            <p class="tf-prompt-text"><span class="sv-key" style="background:#eb6834"></span>&ldquo;Lift one knee up high, bending the leg.&rdquo;</p>
+          </div>
+          <div class="tf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6"/></svg></div>
+          <div class="tf-panel tf-recons">
+            <div class="tf-title">3D Reconstructions</div>
+            <div class="slider-viewer tf-subview" data-view="125 10" data-frame="2.85 0.56" data-sync="text-fig"
+                 data-meta="assets/text/h_luis_recon_arm_forward.json" data-bin="assets/text/h_luis_recon_arm_forward.bin"
+                 data-tex="assets/text/h_luis_recon_arm_forward_tex.jpg">
+              <div class="sv-canvas">
+                <canvas aria-label="3D view of the reconstruction of the man raising one arm out in front; drag to rotate"></canvas>
+                <div class="sv-status">Loading&hellip;</div>
+              </div>
+              <div class="tf-sublabel"><span class="sv-key" style="background:#2a78d6"></span>arm forward</div>
+            </div>
+            <div class="slider-viewer tf-subview" data-view="125 10" data-frame="2.85 0.56" data-sync="text-fig"
+                 data-meta="assets/text/h_luis_recon_lift_knee.json" data-bin="assets/text/h_luis_recon_lift_knee.bin"
+                 data-tex="assets/text/h_luis_recon_lift_knee_tex.jpg">
+              <div class="sv-canvas">
+                <canvas aria-label="3D view of the reconstruction of the man lifting a knee; drag to rotate"></canvas>
+                <div class="sv-status">Loading&hellip;</div>
+              </div>
+              <div class="tf-sublabel"><span class="sv-key" style="background:#eb6834"></span>lift knee</div>
+            </div>
+            <div class="tf-note">Qwen edit &rarr; TRELLIS.2</div>
+          </div>
+          <div class="tf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6"/></svg></div>
+          <div class="slider-viewer tf-viewer" data-view="125 10" data-frame="2.85 0.56" data-sync="text-fig"
+               data-meta="assets/text/h_luis.json" data-bin="assets/text/h_luis.bin"
+               data-tex="assets/text/h_luis_tex.jpg" data-values="0 0">
+            <div class="tf-panel tf-latent">
+              <div class="sv-latent-title">Latent Space</div>
+              <div class="sv-formula" aria-live="polite"></div>
+            </div>
+            <div class="tf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6"/></svg></div>
+            <div class="tf-panel tf-ours">
+              <div class="tf-title">Ours</div>
+              <button type="button" class="sv-reset tf-reset">Reset</button>
+              <div class="sv-canvas">
+                <canvas aria-label="3D view of the man deformed by our two text-guided sliders; drag to rotate"></canvas>
+                <div class="sv-status">Loading the 3D viewer&hellip;</div>
+              </div>
+              <div class="sv-sliders"></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <p class="graybox">
+        <b>Text-Guided Deformation.</b> For each text prompt, an image editor edits a render of
+        the source shape and an image-to-3D model reconstructs the edited pose. We then fit a code
+        in our latent space to each reconstruction. The sliders scale and add these codes. Since
+        our space supports latent arithmetic, we can composite these sliders to obtain meaningful
+        and interpretable edit combinations.
+      </p>
+    </div>
+
+  </section>
+
+  <section id="results">
+    <h2><a class="heading-anchor" href="#results" aria-label="Permalink to Results">#</a>Results</h2>
+    <div class="result-block">
+      <figure class="fullwidth blcent">
+        <figcaption class="caption">Transfer Robustness</figcaption>
+        <video src="assets/results/transfer.mp4" autoplay muted loop playsinline
+          aria-label="a wolf's motion transferred to another wolf, a T-rex and a human"></video>
+      </figure>
+      <p class="graybox">
+        <b>Transfer Robustness.</b> We transfer a source deformation to 3 increasingly
+        cross-category targets using our method. A transfer from the source wolf to another wolf
+        (Same Category) produces nearly identical deformations. For a shape with different limbs
+        (Cross Category), the pose cannot be copied exactly, yet our method still preserves key
+        deformation features: raising the head and tail. When the transfer is ambiguous (e.g., to
+        a human), our method transfers the plausible components (throwing back the head) without
+        deforming other parts implausibly.
+      </p>
+    </div>
+
+    <div class="result-block">
+      <figure class="fullwidth blcent">
+        <figcaption class="caption">Qualitative Transfer Comparison</figcaption>
+        <video src="assets/comparison/comparison.mp4" autoplay muted loop playsinline
+          aria-label="comparison of deformation transfer: source, then ours, ViPS, NeuROK, ARAP, AnimateAnyMesh and TripoSG"></video>
+      </figure>
+      <p class="graybox">
+        <b>Qualitative Transfer Comparison.</b> We compare our method to ViPS, NeuROK, ARAP,
+        AnimateAnyMesh, and TripoSG on the task of deformation transfer. Our method better preserves the semantics of source deformations across different target
+        shapes, producing more plausible and consistent transfers even across highly dissimilar
+        categories where existing methods struggle.
+      </p>
+    </div>
+
+    <div class="result-block table-block">
+      <figure class="fullwidth blcent">
+        <figcaption class="caption">Quantitative Transfer Comparison</figcaption>
+        <div class="table-wrap">
+          <table class="paper-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th colspan="5" class="cmid"><span>Transfer Quality &uarr;</span></th>
+                <th class="cmid"><span>Plaus. &uarr;</span></th>
+              </tr>
+              <tr>
+                <th>Method</th>
+                <th class="set">ViPS</th>
+                <th class="set"><abbr title="PartNet-Mobility">PartNM</abbr></th>
+                <th class="set"><abbr title="Objaverse">ObjA</abbr></th>
+                <th class="set"><abbr title="cross-category">Cross</abbr></th>
+                <th>All</th>
+                <th>All</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="block-label"><td colspan="7">Human</td></tr>
+              <tr><td>ViPS</td><td>0.071</td><td>0.133</td><td>0.054</td><td>0.000</td><td>0.069</td><td>0.095</td></tr>
+              <tr><td>NeuROK</td><td>0.000</td><td>0.202</td><td>0.195</td><td>0.038</td><td>0.120</td><td>0.190</td></tr>
+              <tr class="ours"><td>Ours</td><td>0.929</td><td>0.665</td><td>0.751</td><td>0.962</td><td>0.810</td><td>0.715</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="block-label"><td colspan="7">VLM</td></tr>
+              <tr><td>TripoSG</td><td>0.000</td><td>0.013</td><td>0.033</td><td>0.000</td><td>0.013</td><td>0.018</td></tr>
+              <tr><td>ViPS</td><td>0.044</td><td>0.054</td><td>0.102</td><td>0.075</td><td>0.071</td><td>0.109</td></tr>
+              <tr><td>NeuROK</td><td>0.044</td><td>0.086</td><td>0.045</td><td>0.000</td><td>0.046</td><td>0.113</td></tr>
+              <tr><td>AnimateAnyMesh</td><td>0.000</td><td>0.122</td><td>0.058</td><td>0.055</td><td>0.058</td><td>0.173</td></tr>
+              <tr><td>ARAP</td><td>0.365</td><td>0.235</td><td>0.351</td><td>0.196</td><td>0.286</td><td>0.183</td></tr>
+              <tr class="ours"><td>Ours</td><td>0.547</td><td>0.489</td><td>0.409</td><td>0.675</td><td>0.525</td><td>0.403</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </figure>
+      <p class="graybox">
+        <b>Quantitative Transfer Comparison.</b> We compare our deformation transfer quality and
+        plausibility to baselines using the Luce Spectral Ranking (LSR) score for human and VLM
+        responses to 80 user study forced-choice comparisons split over 4 data categories. Our method
+        achieves the highest human and VLM preference in every category, demonstrating superior
+        semantic alignment across shapes.
+      </p>
+    </div>
+
+    <div class="result-block table-block">
+      <figure class="fullwidth blcent">
+        <figcaption class="caption">Latent Space Interpretability</figcaption>
+        <div class="table-wrap">
+          <table class="paper-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th class="cmid"><span>Density</span></th>
+                <th colspan="2" class="cmid"><span>Smoothness</span></th>
+                <th colspan="2" class="cmid"><span>Latent Arith.</span></th>
+              </tr>
+              <tr>
+                <th>Method</th>
+                <th>Plaus. &uarr;</th>
+                <th>Jump &darr;</th>
+                <th>Jitter &darr;</th>
+                <th>Comp. &darr;</th>
+                <th>Scale &uarr;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>TripoSG</td><td>0.02</td><td>4.73</td><td>&ndash;</td><td><b>2.69</b></td><td>0.02</td></tr>
+              <tr><td>ViPS</td><td>0.34</td><td>2.90</td><td>0.72</td><td>10.58</td><td>0.04</td></tr>
+              <tr><td>NeuROK</td><td>0.19</td><td>1.92</td><td>0.34</td><td>4.82</td><td>0.04</td></tr>
+              <tr class="ours"><td>Ours</td><td>0.36</td><td>1.12</td><td>0.10</td><td>2.69</td><td>0.28</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </figure>
+      <p class="graybox">
+        <b>Latent Space Interpretability.</b> We evaluate the density, smoothness, and latent
+        arithmetic capabilities of several edit space representations. Our method achieves the best
+        density and smoothness and is the only approach that supports
+        both compositions and scaling for latent arithmetic.
+      </p>
+    </div>
+  </section>
+
+  {%- unless site.anonymous %}
+  <section id="bibtex">
+    <h2><a class="heading-anchor" href="#bibtex" aria-label="Permalink to BibTeX">#</a>BibTeX</h2>
+    <div class="bibtex-wrapper">
+      <button type="button" class="bibtex-copy-btn" data-target="bibtex-code"
+        aria-label="Copy BibTeX entry to clipboard">
+        <span class="bibtex-copy-icon" aria-hidden="true">
+          <i class="far fa-copy"></i>
+        </span>
+        <span class="bibtex-copy-text">Copy</span>
+      </button>
+      <pre class="graybox" id="bibtex-code">@article{decatur2026aligndeformer,
+  title   = { {{- site.title -}} },
+  author  = {Decatur, Dale and Chen, Honglin and Pandey, Karran and Fr{\"u}hst{\"u}ck, Anna and
+             Hanocka, Rana and Mitra, Niloy J. and Guerrero, Paul},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}
+</pre>
+    </div>
+  </section>
+  {%- endunless %}
+
+  <script>
+    (function () {
+      var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+      var tocLinks = document.querySelectorAll('.side-toc a[data-section]');
+      if (!sections.length) return;
+
+      var visibility = Object.create(null);
+
+      function setActive(id) {
+        tocLinks.forEach(function (a) {
+          a.classList.toggle('is-active', a.dataset.section === id);
+        });
+      }
+
+      function atBottom() {
+        return window.innerHeight + window.pageYOffset >=
+          document.documentElement.scrollHeight - 2;
+      }
+
+      function update() {
+        if (atBottom()) {
+          setActive(sections[sections.length - 1].id);
+          return;
+        }
+        var bestId = null;
+        var bestRatio = 0;
+        Object.keys(visibility).forEach(function (id) {
+          if (visibility[id] > bestRatio) {
+            bestRatio = visibility[id];
+            bestId = id;
+          }
+        });
+        if (bestId && bestRatio > 0) setActive(bestId);
+      }
+
+      window.addEventListener('scroll', update, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            visibility[entry.target.id] = entry.intersectionRatio;
+          });
+          update();
+        }, {
+          rootMargin: '-20% 0px -20% 0px',
+          threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+        });
+        sections.forEach(function (s) { obs.observe(s); });
+      }
+
+      var toc = document.querySelector('[data-toc]');
+      if (toc) {
+        var introH = (document.querySelector('.intro') || {}).offsetHeight || 400;
+        var onScroll = function () {
+          if (window.pageYOffset > introH * 0.6) toc.classList.add('is-visible');
+          else toc.classList.remove('is-visible');
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+    })();
+
+    (function () {
+      var btn = document.querySelector('.bibtex-copy-btn');
+      if (!btn) return;
+      var resetTimer = null;
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(btn.dataset.target);
+        if (!target) return;
+        var text = target.innerText;
+        var done = function (ok) {
+          btn.classList.remove('is-success', 'is-error');
+          btn.classList.add(ok ? 'is-success' : 'is-error');
+          var label = btn.querySelector('.bibtex-copy-text');
+          if (label) label.textContent = ok ? 'Copied!' : 'Copy failed';
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            btn.classList.remove('is-success', 'is-error');
+            if (label) label.textContent = 'Copy';
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); },
+            function () { done(false); });
+        } else {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            done(ok);
+          } catch (err) {
+            done(false);
+          }
+        }
+      });
+    })();
+  </script>
+
+  <script type="importmap">
+    {"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                 "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+  </script>
+  <script type="module" src="assets/viewer/slider-viewer.js"></script>
+</body>
+</html>
