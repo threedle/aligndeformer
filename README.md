@@ -7,7 +7,7 @@ If you find AlignDeformer useful for your work please cite:
   title   = {AlignDeformer: Learning Aligned Deformation Spaces for 3D Shapes},
   author  = {Decatur, Dale and Chen, Honglin and Pandey, Karran and Fr{\"u}hst{\"u}ck, Anna and
              Hanocka, Rana and Mitra, Niloy J. and Guerrero, Paul},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint arXiv:2612.26059},
   year    = {2026}
 }
 ```
